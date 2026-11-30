@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini iLovePDF - Proyecto Clase</title>
+    <!-- Enlace al Manifiesto PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e5322d">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>❤️ Mini iLovePDF</h1>
+    <p>Herramientas rápidas de PDF hechas con Java Spring Boot + PWA</p>
+</header>
+
+<main class="grid-herramientas">
+    <!-- Tarjeta 1: Unir PDF -->
+    <section class="card">
+        <h2>📑 Unir PDF</h2>
+        <p>Seleccioná 2 o más archivos PDF para combinarlos en uno solo.</p>
+        <input type="file" id="inputUnir" accept=".pdf" multiple>
+        <button onclick="procesarMultiple('/api/pdf/unir', 'inputUnir', 'pdf_unido.pdf')">Unir y Descargar</button>
+    </section>
+
+    <!-- Tarjeta 2: JPG a PDF -->
+    <section class="card">
+        <h2>🖼️ Imágenes a PDF</h2>
+        <p>Convertí tus fotos JPG o PNG en un documento PDF listo para imprimir.</p>
+        <input type="file" id="inputImg" accept="image/jpeg, image/png" multiple>
+        <button onclick="procesarMultiple('/api/pdf/jpg-a-pdf', 'inputImg', 'imagenes.pdf')">Convertir a PDF</button>
+    </section>
+
+    <!-- Tarjeta 3: Extraer Página -->
+    <section class="card">
+        <h2>✂️ Extraer Página</h2>
+        <p>Subí un PDF y elegí qué número de página querés extraer.</p>
+        <input type="file" id="inputDividir" accept=".pdf">
+        <input type="number" id="numPagina" placeholder="N° de página (ej: 1)" min="1" value="1">
+        <button onclick="procesarDividir()">Extraer Página</button>
+    </section>
+</main>
+
+<div id="estado" class="estado-oculto">Procesando archivo...</div>
+
+<script src="app.js"></script>
+<script>
+    // Registro del Service Worker para habilitar la instalación PWA
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js')
+            .then(() => console.log('Service Worker registrado con éxito'))
+            .catch(err => console.error('Error al registrar SW:', err));
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "Mini iLovePDF - Herramientas PDF",
+  "short_name": "MiniPDF",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f5f5fa",
+  "theme_color": "#e5322d",
+  "description": "Aplicación PWA para unir, dividir y convertir archivos PDF.",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
